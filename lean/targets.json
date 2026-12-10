@@ -24,6 +24,30 @@
           "value": "这条递推把有限二项式与阶乘和的每一项与前三项联系起来。结合最初三项，它可确定整个数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum exists at n = 0 with k = 0. At n = 3 the recurrence first applies and n−3 is 0. This premise also keeps all predecessor subtractions within the source index range.",
+        "correspondence": {
+          "conclusion": "The proposition equates the exact four signed terms to zero, with coefficients 2, −3, 3−2n and 2n−3 evaluated over the rationals.",
+          "correspondence": "The finite sum and the recurrence match the source term for term. Unfolding the fixed theorem type and the target yields identical expressions with the same natural and rational operations.",
+          "definitions": "The frozen Target defines the rational value by Finset.range of natural n / 2 + 1, Nat.choose (n - k) k, and natural factorials cast to the rational field.",
+          "hypotheses": "The only premise at an arbitrary natural n is 3 ≤ n. The source uses three predecessors and gives a zero-based sequence, so this is its full predecessor domain.",
+          "reviewer": "site-review-U_UfG7QPnuRhJ9pEwSZ3PO-g5X6LT8xdAoSSfbnrdt0",
+          "scope": "The exact target is the signed FORMULA conjecture dated 14 November 2011. The separate continued fractions, asymptotic and Hankel-transform identity are assertions outside its scope.",
+          "source_statement": "The signed conjecture in OEIS A165433 FORMULA gives the four-term zero equality. The preceding line gives the defining sum and OFFSET starts the sequence at zero."
+        },
+        "dependencies": "The frozen target uses Mathlib natural binomial coefficients, factorials, finite sums and rational arithmetic. The solution separately imports the pinned module and uses its proved declaration.",
+        "domains": "The sequence and its predecessors are indexed by naturals. The recurrence and summand division are over the rationals. The finite-sum index is a natural satisfying zero through floor(n/2), inclusive.",
+        "evidence": {
+          "audit_sha256": "e0f86ef98862b2c8497314b4e20e448414c4609215b68e6855a24a2b6f558c28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83dd4faa02f730933a3a404204792dfc61b2322253758bb918e1db2b5e162ee7"
+        },
+        "nonvacuity": "The domain contains n = 3 and all higher natural numbers. The literal formula supplies values at every argument and its denominator is positive for each term.",
+        "preparer": "site-publication-57658850aa2365ec8c874dec9971159150928476",
+        "reviewer": "site-review-U_UfG7QPnuRhJ9pEwSZ3PO-g5X6LT8xdAoSSfbnrdt0",
+        "source_sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097",
+        "target_digest": "d68af79d0e933f31b7b2cf53da9c303facc4a8c35f82f52cb46d8f3c3fa76d8b"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "57658850aa2365ec8c874dec9971159150928476",
         "sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d68af79d0e933f31b7b2cf53da9c303facc4a8c35f82f52cb46d8f3c3fa76d8b"
     }
   }
