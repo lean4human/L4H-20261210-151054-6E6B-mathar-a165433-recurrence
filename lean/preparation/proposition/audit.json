@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 or 1 the sum includes just k = 0. When n is even the last index k = n/2 is included and the binomial coefficient there equals one.",
+      "clause": "finite-rational-sum",
+      "conclusion": "Each a(n) is the rational value of the literal finite sum in the source. This definition fixes all sequence values used in the target.",
+      "definitions": "Finset.range (n / 2 + 1) includes the floor bound. Nat.choose uses n−k and k. The rational quotient uses (2k)! over the product of k! and 2 to the power k.",
+      "dependencies": "This fragment uses Mathlib finite sets and sums, natural division, binomial coefficients and factorials, and rational casts, powers and division.",
+      "hypotheses": "The definition adds no premises on n. The range entails k ≤ n, and every k! times 2 to the power k is positive in the rationals.",
+      "nonvacuity": "The summation range always contains k = 0. The denominator is nonzero for each term, including the term at that first index.",
+      "quantifiers": "The definition is total for each natural n. The sum ranges over every natural k from zero through the integer quotient n / 2.",
+      "scope_and_credit": "This is the FORMULA definition in OEIS A165433 at local HTML line 243. Paul Barry is credited for the sequence entry in AUTHOR.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the three predecessor indices are 2, 1 and 0. At n = 0, 1 and 2 at least one ordinary predecessor index is outside the source sequence.",
+      "clause": "universal-natural-index",
+      "conclusion": "Every natural n where all three predecessors occur in the source sequence must satisfy the exact equality below the binder.",
+      "definitions": "The first component of OFFSET is zero. Natural predecessor subtraction therefore expresses ordinary subtraction for n−1, n−2 and n−3 on this domain.",
+      "dependencies": "This binder uses natural order. The correspondence relies on the archived OFFSET line and the three shifts appearing in the recurrence.",
+      "hypotheses": "The only premise is 3 ≤ n, inferred from the zero start and the longest predecessor shift in the signed conjecture. The source gives no stronger onset.",
+      "nonvacuity": "The admissible indices include 3, 4 and every larger natural number. In particular the premise has the witness n = 3.",
+      "quantifiers": "The Lean implication is universally quantified over natural numbers. There is no upper cutoff and the bound includes n = 3.",
+      "scope_and_credit": "The onset is a domain reading of the zero-based OEIS entry and R. J. Mathar’s three-predecessor formula dated 14 November 2011.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first permitted index n = 3 the last term is 3 times a(0). The first four values in the source give 6 − 6 − 3 + 3 = 0 there.",
+      "clause": "recurrence-equality",
+      "conclusion": "The identity is 2 times a(n), minus 3 times a(n−1), plus (3−2n) times a(n−2), plus (2n−3) times a(n−3), equal to zero.",
+      "definitions": "The four evaluations all use the same fixed rational finite sum, on n and the three natural predecessors, with n cast to the rationals inside the coefficients.",
+      "dependencies": "The equality uses the frozen sequence definition and rational field operations. The fixed Trureturing result has this same body and directly supplies the proof.",
+      "hypotheses": "No sign, integrality or initial-value premise is added. The binder bound guarantees that each predecessor argument exists in the original sequence.",
+      "nonvacuity": "The source formula specifies each of the four rational values already at n = 3, and their coefficient signs are preserved in the target.",
+      "quantifiers": "The equality is required at each n under the universal natural-index binder with premise 3 ≤ n.",
+      "scope_and_credit": "R. J. Mathar signed the positive identity at FORMULA line 245. The proof is credited to the later pinned Trureturing declaration and covers the entire asserted domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83dd4faa02f730933a3a404204792dfc61b2322253758bb918e1db2b5e162ee7",
+  "repository": "lean4human/L4H-20261210-151054-6E6B-mathar-a165433-recurrence",
+  "reviewer_operation": "site-review-U_UfG7QPnuRhJ9pEwSZ3PO-g5X6LT8xdAoSSfbnrdt0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A165433 has a defining sum in FORMULA followed by the one signed recurrence conjecture. Its zero offset and the three predecessor arguments determine the inclusive onset n = 3. The frozen statement and assumptions, together with the three exact Lean fragments, account for the full definition, the universal domain and the four-term equality. The Hankel identity, generating functions and asymptotic are separately stated assertions in this snapshot. The archived OEIS entry contains no proof of the recurrence and the later fixed Trureturing theorem proves it in full.",
+  "source_digest": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097",
+  "target_id": "proposition"
+}
