@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151054-6E6B-mathar-a165433-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every natural number $n\\ge 3$,\n\n$$\n2a(n)-3a(n-1)+(3-2n)a(n-2)+(2n-3)a(n-3)=0.\n$$",
+          "title": "Mathar’s recurrence conjecture for OEIS A165433",
+          "value": "The recurrence relates each value of the finite binomial and factorial sum to its three predecessors. Together with the first three values, it determines the full sequence."
+        },
+        "zh": {
+          "statement": "证明对每个满足 $n\\ge 3$ 的自然数 $n$，都有\n\n$$\n2a(n)-3a(n-1)+(3-2n)a(n-2)+(2n-3)a(n-3)=0.\n$$",
+          "title": "Mathar 关于 OEIS A165433 的递推猜想",
+          "value": "这条递推把有限二项式与阶乘和的每一项与前三项联系起来。结合最初三项，它可确定整个数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "A165433, FORMULA, the recurrence entry signed by R. J. Mathar on 14 November 2011. The preceding FORMULA line gives the sum. OFFSET gives 0,3.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry entered A165433 in 2009. R. J. Mathar proposed the recurrence on 14 November 2011. The TrureTuring team’s cited Lean declaration proves the recurrence directly for the displayed rational sum at every natural index n ≥ 3.",
+        "revision": "57658850aa2365ec8c874dec9971159150928476",
+        "sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097"
+      },
+      "state": "preparing",
+      "target_digest": "d68af79d0e933f31b7b2cf53da9c303facc4a8c35f82f52cb46d8f3c3fa76d8b"
+    }
+  }
 }
