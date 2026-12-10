@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define the rational number $a(n)$ by the finite sum\n\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n-k}{k}\\frac{(2k)!}{k!\\,2^k}.\n$$\n\nThe sum includes both endpoints. The binomial coefficient and factorials are evaluated in the natural numbers and then cast to $\\mathbb{Q}$ before division.",
+      "id": "finite-rational-sum",
+      "lean_fragment": "def MatharA165433Source.a (n : ℕ) : ℚ :=\n  ∑ k ∈ range (n / 2 + 1), (Nat.choose (n - k) k : ℚ) *\n    ((2 * k).factorial : ℚ) / ((k.factorial : ℚ) * 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n\\ge 3$,",
+      "id": "universal-natural-index",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n2a(n)-3a(n-1)+(3-2n)a(n-2)+(2n-3)a(n-3)=0.\n$$",
+      "id": "recurrence-equality",
+      "lean_fragment": "  2 * MatharA165433Source.a n - 3 * MatharA165433Source.a (n - 1) +\n    (3 - 2 * (n : ℚ)) * MatharA165433Source.a (n - 2) +\n    (2 * (n : ℚ) - 3) * MatharA165433Source.a (n - 3) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57658850aa2365ec8c874dec9971159150928476",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the inclusive finite sum over the rationals and the full recurrence from the first index where its three predecessors exist.",
+      "credit": "Paul Barry entered OEIS A165433 on 18 September 2009. R. J. Mathar proposed this recurrence on 14 November 2011. The pinned Trureturing theorem proves the full recurrence for the same sum.",
+      "motivation": "The recurrence relates each value of the binomial and factorial sum from index three onward to the three preceding values.",
+      "statement": "Prove that for every natural number $n\\ge 3$,\n\n$$\n2a(n)-3a(n-1)+(3-2n)a(n-2)+(2n-3)a(n-3)=0.\n$$",
+      "title": "Mathar’s recurrence conjecture for OEIS A165433"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留有理数有限和的两个端点，并从首次具备三个前驱下标的位置起陈述完整递推。",
+      "credit": "Paul Barry 于 2009 年 9 月 18 日创建 OEIS A165433 条目。R. J. Mathar 于 2011 年 11 月 14 日提出这条递推。Trureturing 的固定版本定理证明了同一有限和的完整递推。",
+      "motivation": "这条递推从下标 3 起，把二项式与阶乘有限和的每一项与它的前三项联系起来。",
+      "statement": "证明对每个满足 $n\\ge 3$ 的自然数 $n$，都有\n\n$$\n2a(n)-3a(n-1)+(3-2n)a(n-2)+(2n-3)a(n-3)=0.\n$$",
+      "title": "Mathar 关于 OEIS A165433 的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151054-6E6B-mathar-a165433-recurrence",
+  "review_scope": {
+    "boundary_cases": "The sum exists at n = 0 with k = 0. At n = 3 the recurrence first applies and n−3 is 0. This premise also keeps all predecessor subtractions within the source index range.",
+    "correspondence": {
+      "conclusion": "The proposition equates the exact four signed terms to zero, with coefficients 2, −3, 3−2n and 2n−3 evaluated over the rationals.",
+      "correspondence": "The finite sum and the recurrence match the source term for term. Unfolding the fixed theorem type and the target yields identical expressions with the same natural and rational operations.",
+      "definitions": "The frozen Target defines the rational value by Finset.range of natural n / 2 + 1, Nat.choose (n - k) k, and natural factorials cast to the rational field.",
+      "hypotheses": "The only premise at an arbitrary natural n is 3 ≤ n. The source uses three predecessors and gives a zero-based sequence, so this is its full predecessor domain.",
+      "reviewer": "site-review-U_UfG7QPnuRhJ9pEwSZ3PO-g5X6LT8xdAoSSfbnrdt0",
+      "scope": "The exact target is the signed FORMULA conjecture dated 14 November 2011. The separate continued fractions, asymptotic and Hankel-transform identity are assertions outside its scope.",
+      "source_statement": "The signed conjecture in OEIS A165433 FORMULA gives the four-term zero equality. The preceding line gives the defining sum and OFFSET starts the sequence at zero."
+    },
+    "dependencies": "The frozen target uses Mathlib natural binomial coefficients, factorials, finite sums and rational arithmetic. The solution separately imports the pinned module and uses its proved declaration.",
+    "domains": "The sequence and its predecessors are indexed by naturals. The recurrence and summand division are over the rationals. The finite-sum index is a natural satisfying zero through floor(n/2), inclusive.",
+    "nonvacuity": "The domain contains n = 3 and all higher natural numbers. The literal formula supplies values at every argument and its denominator is positive for each term.",
+    "preparer": "site-publication-57658850aa2365ec8c874dec9971159150928476",
+    "reviewer": "site-review-U_UfG7QPnuRhJ9pEwSZ3PO-g5X6LT8xdAoSSfbnrdt0",
+    "source_sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097",
+    "target_digest": "d68af79d0e933f31b7b2cf53da9c303facc4a8c35f82f52cb46d8f3c3fa76d8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "A165433, FORMULA, the recurrence entry signed by R. J. Mathar on 14 November 2011. The preceding FORMULA line gives the sum. OFFSET gives 0,3.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry entered A165433 in 2009. R. J. Mathar proposed the recurrence on 14 November 2011. The TrureTuring team’s cited Lean declaration proves the recurrence directly for the displayed rational sum at every natural index n ≥ 3.",
+    "revision": "57658850aa2365ec8c874dec9971159150928476",
+    "sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097"
+  },
+  "source_digest": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097",
+  "sources": {
+    "README.md": {
+      "sha256": "78418821e76d3c187a104ae78ef176bf6af3617976c970ed27163f0c3fa13097"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The finite rational sum in the FORMULA field of OEIS A165433. -/\ndef MatharA165433Source.a (n : ℕ) : ℚ :=\n  ∑ k ∈ range (n / 2 + 1), (Nat.choose (n - k) k : ℚ) *\n    ((2 * k).factorial : ℚ) / ((k.factorial : ℚ) * 2 ^ k)\n\n/-- Mathar's recurrence for all natural indices with three predecessors. -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 3 ≤ n →\n  2 * MatharA165433Source.a n - 3 * MatharA165433Source.a (n - 1) +\n    (3 - 2 * (n : ℚ)) * MatharA165433Source.a (n - 2) +\n    (2 * (n : ℚ) - 3) * MatharA165433Source.a (n - 3) = 0\n",
+    "state": "preparing",
+    "target_digest": "d68af79d0e933f31b7b2cf53da9c303facc4a8c35f82f52cb46d8f3c3fa76d8b"
+  },
+  "target_id": "proposition"
+}
